@@ -1,0 +1,23 @@
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:     #020209;
+  --card:   #0e0e20;
+  --border: rgba(120,80,255,0.15);
+  --p1:     #7c3aed;
+  --p2:     #4f46e5;
+  --accent: #06b6d4;
+  --text:   #eeeeff;
+  --muted:  #5b6080;
+  --soft:   #a5b4fc;
+}
+
+html, body {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+#root { width: 100%; }
