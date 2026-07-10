@@ -19,7 +19,9 @@
   font-size: 1.1rem; font-weight: 800;
   color: var(--text); text-decoration: none;
   flex-shrink: 0;
+  transition: opacity 0.2s;
 }
+.navbar-logo:hover { opacity: 0.85; }
 
 .navbar-logo-mark {
   width: 30px; height: 30px;
@@ -41,12 +43,25 @@
   text-decoration: none;
   color: #cbd5e1;
   font-size: 0.95rem;
-  transition: color 0.2s;
+  font-weight: 500;
+  transition: color 0.2s, transform 0.2s;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 2px;
 }
 
-.navbar-links a:hover {
-  color: #a78bfa;
+/* Underline animation on nav links */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1.5px;
+  background: linear-gradient(90deg, var(--p1), var(--accent));
+  border-radius: 2px;
+  transition: width 0.25s ease;
 }
+.navbar-links a:hover { color: #a78bfa; }
+.navbar-links a:hover::after { width: 100%; }
 
 .navbar-cta {
   display: flex; align-items: center; gap: 8px;
@@ -54,22 +69,39 @@
 }
 
 .navbar-btn-ghost {
-  background: none; border: 1px solid var(--border);
-  color: var(--muted); padding: 7px 14px;
-  border-radius: 8px; font-size: 0.95rem; font-weight: 500;
-  cursor: pointer; font-family: 'Inter', sans-serif;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem; font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
   white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.navbar-btn-ghost:hover {
+  border-color: var(--p1);
+  color: var(--text);
+  transform: translateY(-1px);
 }
 
 .navbar-btn {
-  background: #7c3aed;
+  background: linear-gradient(135deg, var(--p1), var(--p2));
   color: #fff;
   border: none;
   padding: 9px 20px;
   border-radius: 8px;
   font-size: 0.95rem; font-weight: 700;
-  cursor: pointer; font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
   white-space: nowrap;
+  box-shadow: 0 0 20px rgba(124,58,237,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.navbar-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 30px rgba(124,58,237,0.55);
 }
 
 @media (min-width: 768px) {
