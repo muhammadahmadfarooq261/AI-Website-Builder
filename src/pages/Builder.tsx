@@ -4,15 +4,24 @@ import './Builder.css'
 function Builder() {
   const [prompt, setPrompt] = useState('')
   const [loading, setLoading] = useState(false)
-  const [generated, setGenerated] = useState(false)
+  const [generatedHtml, setGeneratedHtml] = useState('')
 
-  const handleBuild = () => {
+  const handleBuild = async () => {
     if (!prompt.trim()) return
     setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      setGenerated(true)
-    }, 2500)
+    setGeneratedHtml('')
+    try {
+      const res = await fetch('http://ai-website-builder-production-f2f1.up.railway.app/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      })
+      const data = await res.json()
+      setGeneratedHtml(data.html)
+    } catch (err) {
+      console.error('Error:', err)
+    }
+    setLoading(false)
   }
 
   return (
@@ -20,7 +29,6 @@ function Builder() {
       <div className="builder-orb builder-orb-1"></div>
       <div className="builder-orb builder-orb-2"></div>
 
-      {/* Left Panel */}
       <div className="builder-left">
         <div className="builder-header">
           <h2 className="builder-title">⚡ AI Builder</h2>
@@ -62,16 +70,22 @@ function Builder() {
           </button>
         </div>
 
-        {generated && (
+        {generatedHtml && (
           <div className="builder-actions">
             <div className="ba-success">✅ Website generated!</div>
-            <button className="ba-btn">📥 Export Code</button>
+            <button className="ba-btn" onClick={() => {
+              const blob = new Blob([generatedHtml], { type: 'text/html' })
+              const url = URL.createObjectURL(blob)
+              const a = document.createElement('a')
+              a.href = url
+              a.download = 'website.html'
+              a.click()
+            }}>📥 Export HTML</button>
             <button className="ba-btn ba-btn-primary">🚀 Publish Live</button>
           </div>
         )}
       </div>
 
-      {/* Right Panel - Preview */}
       <div className="builder-right">
         <div className="preview-bar">
           <div className="preview-dots">
@@ -79,14 +93,12 @@ function Builder() {
             <div className="pdot pdot-y"></div>
             <div className="pdot pdot-g"></div>
           </div>
-          <div className="preview-addr">
-            🔒 preview.builderai.com
-          </div>
+          <div className="preview-addr">🔒 preview.builderai.com</div>
           <div className="preview-badge">Live Preview</div>
         </div>
 
-        <div className="preview-body">
-          {!generated && !loading && (
+        <div className="preview-body" style={{ padding: 0 }}>
+          {!generatedHtml && !loading && (
             <div className="preview-empty">
               <div className="pe-icon">🌐</div>
               <div className="pe-text">Your website will appear here</div>
@@ -107,28 +119,17 @@ function Builder() {
             </div>
           )}
 
-          {generated && (
-            <div className="preview-generated">
-              <div className="pg-navbar">
-                <div className="pg-logo">🍕 RestaurantAI</div>
-                <div className="pg-links">
-                  <span>Menu</span><span>About</span><span>Reserve</span>
-                </div>
-              </div>
-              <div className="pg-hero">
-                <div className="pg-hero-text">
-                  <div className="pg-badge">⭐ Best Restaurant 2026</div>
-                  <h3>Authentic Italian<br/>Experience</h3>
-                  <p>Fresh ingredients, timeless recipes</p>
-                  <button className="pg-btn">Reserve a Table</button>
-                </div>
-              </div>
-              <div className="pg-cards">
-                <div className="pg-card">🍝 Pasta</div>
-                <div className="pg-card">🍕 Pizza</div>
-                <div className="pg-card">🥗 Salads</div>
-              </div>
-            </div>
+          {generatedHtml && (
+            <iframe
+              srcDoc={generatedHtml}
+              style={{
+                width: '100%',
+                height: '100%',
+                minHeight: '500px',
+                border: 'none'
+              }}
+              title="Generated Website"
+            />
           )}
         </div>
       </div>

@@ -1,15 +1,36 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './Login.css'
 
 function Signup() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const navigate = useNavigate()
 
-  const handleSubmit = (e: React.MouseEvent) => {
-    e.preventDefault()
-    console.log('Signup:', name, email, password)
+  const handleSubmit = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch('http://ai-website-builder-production-f2f1.up.railway.app', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(data.message)
+      } else {
+        localStorage.setItem('token', data.token)
+        localStorage.setItem('user', JSON.stringify(data.user))
+        navigate('/dashboard')
+      }
+    } catch (err) {
+      setError('Server se connection nahi hua!')
+    }
+    setLoading(false)
   }
 
   return (
@@ -25,6 +46,8 @@ function Signup() {
 
         <h2 className="auth-title">Create your account</h2>
         <p className="auth-sub">Start building AI websites for free</p>
+
+        {error && <div className="auth-error">❌ {error}</div>}
 
         <div className="auth-form">
           <div className="auth-field">
@@ -60,8 +83,12 @@ function Signup() {
             />
           </div>
 
-          <button className="auth-btn" onClick={handleSubmit}>
-            Create Account →
+          <button
+            className="auth-btn"
+            onClick={handleSubmit}
+            disabled={loading}
+          >
+            {loading ? 'Creating account...' : 'Create Account →'}
           </button>
 
           <div className="auth-divider"><span>or</span></div>
