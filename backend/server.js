@@ -35,7 +35,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'BuilderAI Backend Running! ⚡' })
 })
 
-const MONGO_URI = process.env.MONGO_URI
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://muhammadahmadfarooq261_db_user:G976976@ac-ycsysbf-shard-00-00.gfmqhrl.mongodb.net:27017,ac-ycsysbf-shard-00-01.gfmqhrl.mongodb.net:27017,ac-ycsysbf-shard-00-02.gfmqhrl.mongodb.net:27017/?ssl=true&replicaSet=atlas-oxivkn-shard-0&authSource=admin&appName=AIWebsitebuilder&compressors=zlib'
 
 mongoose.connect(MONGO_URI, {
   serverSelectionTimeoutMS: 10000,
